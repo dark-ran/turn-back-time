@@ -244,7 +244,7 @@ input::placeholder { color: var(--sub); font-weight: 400; }
 @media (max-width: 30rem) {
   /* 좁은 화면에서는 칸 안에서 줄을 바꿔 표가 화면 밖으로 나가지 않게 한다 */
   td, thead th { white-space: normal; }
-  td.last, .months td { white-space: nowrap; }
+  td.last, .months td, tr.sum td { white-space: nowrap; }
   /* 코스 표의 난이도 칸을 접어 출발 마감이 잘리지 않게 한다 */
   .trail th:nth-child(3), .trail td:nth-child(3) { display: none; }
   tbody th { min-width: 6rem; }
