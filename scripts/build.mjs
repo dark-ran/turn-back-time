@@ -248,6 +248,7 @@ function page({ path, title, desc, og, body, cls = '' }) {
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="${url('style.css')}?v=${VERSION}">
 <script type="module" src="${url('js/app.js')}?v=${VERSION}"></script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: title, description: desc, url: abs(path), inLanguage: 'ko', dateModified: lastWeek, isPartOf: { '@type': 'WebSite', name: '돌아설 시각', url: abs('') }, isBasedOn: { '@type': 'Dataset', name: `GenRank.com ${data.category.name} 카테고리 AI 답변`, url: `${GR}/c/${data.category.key}` } }).replace(/</g, '\\u003c')}</script>
 </head>
 <body class="${cls}" data-base="${BASE}" data-week="${lastWeek}" data-version="${VERSION}">
 <a class="skip" href="#main">본문으로 건너뛰기</a>

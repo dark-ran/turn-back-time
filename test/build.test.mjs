@@ -32,6 +32,7 @@ test('모든 화면: 출처 글자, 측정 주, 제목·설명·공유 그림, �
     assert.ok(og && files.includes(join(dist, decodeURIComponent(og[1]))), `${f} og:image`);
     if (f !== '/404.html') assert.doesNotMatch(h, /noindex/, f);
     assert.doesNotMatch(h, /undefined|NaN|\[object/, f);
+    assert.equal(JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/.exec(h)[1]).isBasedOn.url.startsWith('https://www.genrank.com/'), true, `${f} JSON-LD`);
   }
   assert.equal(new Set(html.map(([, h]) => /<title>([^<]*)/.exec(h)[1])).size, html.length, '제목이 화면마다 다르다');
 });
