@@ -45,7 +45,10 @@
   "anthropic/claude-haiku-5.5": "Claude Haiku 5.5",
   "google/gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
   "serpapi/google-ai-overview": "Google AI Overviews",
-  "serpapi/naver-ai-mode": "Naver AI Tab"
+  "serpapi/naver-ai-mode": "Naver AI Tab",
+  "google/gemini-3.6-flash": "Gemini 3.6 Flash",
+  "serpapi/bing-copilot": "Microsoft Copilot",
+  "serpapi/google-ai-mode": "Google AI Mode"
  },
  "entities": {
   "아차산": "아차산",

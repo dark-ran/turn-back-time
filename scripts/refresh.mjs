@@ -58,7 +58,8 @@ async function main() {
     .map((r) => r.week_start))].sort();
   const questions = (await api(`/categories/${CATEGORY}/questions`)).questions
     .filter((q) => q.status === 'active' && !q.region_id).map((q) => ({ slug: q.slug, text: q.text }));
-  const models = Object.fromEntries((await api('/models')).models.map((m) => [m.model_id, m.name]));
+  // 지난 주 답변에만 나오는 모델 이름은 /models에 없으므로 먼저 받아 둔 이름을 이어 쓴다
+  const models = { ...old.models, ...Object.fromEntries((await api('/models')).models.map((m) => [m.model_id, m.name])) };
 
   const answers = reextract ? [] : old.answers.filter((a) => weeks.includes(a.week));
   const have = new Set(answers.map((a) => `${a.q} ${a.week}`));
