@@ -1,0 +1,59 @@
+name: 갱신과 배포
+
+# 매일 새벽(KST 04:17) GenRank.com에 새 측정 주가 나왔는지 묻고, 나왔으면 그 주만 더 받아 저장한 뒤 다시 만든다.
+# 날짜가 바뀌면 화면의 "오늘" 일몰도 바뀌므로 새 주가 없어도 매일 다시 만든다.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: GenRank.com 새 측정 주 받기
+        if: github.event_name != 'push'
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: npm run refresh
+      - name: 받은 자료 저장
+        if: github.event_name != 'push'
+        run: |
+          if ! git diff --quiet -- data/genrank.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/genrank.json
+            git commit -m "자료 갱신: $(node -p "require('./data/genrank.json').latest_week") 주 측정"
+            git push
+          fi
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
