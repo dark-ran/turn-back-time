@@ -101,11 +101,11 @@ select:hover, input:hover { background-color: #f3f5f6; }
 }
 
 /* ---------- 답: 돌아설 시각 ---------- */
-.answer { margin-top: 2.25rem; }
-.turn { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; margin: 0; }
+/* 답을 물음 칸보다 먼저 둔다: 작은 전화기의 첫 화면에 숫자가 들어와야 한다 */
+.turn { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1rem; margin: 1.25rem 0 0; }
 .turn span { font-weight: 700; font-size: 1.125rem; }
 .turn output { font-family: var(--num); font-weight: 600; font-size: clamp(5rem, 27vw, 6rem); line-height: 0.92; letter-spacing: -0.01em; }
-.why { margin: 0.9rem 0 0; max-width: 36rem; }
+.why { margin: 1.5rem 0 0; max-width: 36rem; }
 
 /* ---------- 하루 선 ---------- */
 .day { margin: 1.75rem 0 0; }

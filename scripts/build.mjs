@@ -164,7 +164,7 @@ const picker = (current) => `<select id="mt" name="mt" aria-label="산 고르기
 </select>`;
 
 // 산 하나의 계산기 + 근거. 첫 화면과 산 화면이 같이 쓴다.
-function tool(m, { heading }) {
+function tool(m, { h1, intro }) {
   const s = sun(m), p = plan(START, s.set);
   const ai = m.claims.length
     ? `<section class="block" aria-labelledby="h-ai">
@@ -185,16 +185,15 @@ ${quoteRows(m.claims)}
 <p class="src">출처: GenRank.com · <a href="${GR}/c/${data.category.key}">${esc(data.category.name)} 카테고리</a> · 측정 주 ${weekLabel(firstWeek)} ~ ${weekLabel(lastWeek)}</p>
 </section>`;
   return `<section class="plan" id="plan" data-name="${esc(m.name)}" data-lat="${m.lat}" data-lon="${m.lon}" data-share="${abs(`san/${m.slug}/`)}">
-${heading}
+${h1}
+<p class="turn"><span>돌아설 시각</span><output id="turn" for="date start">${hhmm(p.turn)}</output></p>
+${intro}
 <form class="ask" id="ask" action="${url(`san/${m.slug}/`)}">
   <label>산 ${picker(m)}</label>
   <label>날짜 <input type="date" id="date" name="d" value="${iso(today)}" required></label>
   <label>출발 <input type="time" id="start" name="s" value="${hhmm(START)}" step="300" required></label>
 </form>
-<div class="answer" aria-live="polite">
-  <p class="turn"><span>돌아설 시각</span><output id="turn" for="date start">${hhmm(p.turn)}</output></p>
-  <p class="why" id="why">정상에 닿지 못했어도 ${hhmm(p.turn)}에는 돌아섭니다. 올라온 만큼 내려가도 하산 마감 ${hhmm(p.limit)}에 닿습니다. 이날 ${esc(m.name)}의 일몰은 ${hhmm(s.set)}이고, 산림청과 소방청은 일몰 2시간 전까지 하산하라고 합니다.</p>
-</div>
+<p class="why" id="why" aria-live="polite">정상에 닿지 못했어도 ${hhmm(p.turn)}에는 돌아섭니다. 올라온 만큼 내려가도 하산 마감 ${hhmm(p.limit)}에 닿습니다. 이날 ${esc(m.name)}의 일몰은 ${hhmm(s.set)}이고, 산림청과 소방청은 일몰 2시간 전까지 하산하라고 합니다.</p>
 ${dayline(m)}
 <div class="acts">
   <button type="button" id="copy">단톡방 공지 복사</button>
@@ -281,8 +280,7 @@ const ogs = [];
     path: '', og: 'index', cls: 'home',
     title: '돌아설 시각 — AI가 권한 산, 해 지기 전에 내려오려면 몇 시에 돌아서야 하나',
     desc: `산과 출발 시각을 고르면 일몰 2시간 전 하산 마감과 돌아설 시각을 알려 줍니다. AI 답변 ${total.n}편 중 해 지는 때를 말한 답은 ${total.dusk}편뿐이었습니다. 출처: GenRank.com`,
-    body: `${tool(hero, { heading: `<h1>AI가 권한 산, 해 지기 전에 내려오려면 <span class="nb">몇 시에 돌아서야 할까요</span></h1>
-<p class="prev" id="last" hidden></p>
+    body: `${tool(hero, { h1: `<h1>AI가 권한 산, <span class="nb">해 지기 전에</span> 내려오려면 <span class="nb">몇 시에 돌아서야 할까요</span></h1>`, intro: `<p class="prev" id="last" hidden></p>
 <p class="intro">산과 출발 시각을 고르면 돌아설 시각이 나옵니다. 지금은 이번 주 AI 답변에 소요시간이 가장 많이 적힌 <a href="${url(`san/${hero.slug}/`)}">${esc(hero.name)}</a>으로 계산했습니다.</p>` })}
 <section class="block" aria-labelledby="h-found">
 <h2 id="h-found">답변 ${total.n}편을 읽고 찾은 것</h2>
@@ -305,8 +303,7 @@ for (const m of mountains) {
     path: `san/${m.slug}/`, og: `san-${m.slug}`,
     title: `${m.name} 돌아설 시각 — 일몰 2시간 전 하산 마감${m.claims.length ? `, AI가 적은 소요시간 ${span(m.aiMin)} ~ ${span(m.aiMax)}` : ''}`,
     desc: `${m.name}(${m.where}) 산행의 돌아설 시각과 하산 마감을 날짜와 출발 시각으로 계산합니다. ${m.claims.length ? `AI 답변 ${m.claims.length}곳에 적힌 소요시간은 ${span(m.aiMin)}에서 ${span(m.aiMax)}까지입니다.` : 'AI 답변에는 이 산의 소요시간이 적히지 않았습니다.'} 출처: GenRank.com`,
-    body: tool(m, { heading: `<h1>${esc(m.name)}, 몇 시에 돌아서야 할까요</h1>
-<p class="intro">${esc(m.where)}${m.height ? ` · ${m.height}m` : ''}${m.rank ? ` · GenRank.com ${esc(data.category.name)} ${m.rank}위(${weekLabel(data.ranking.week)} 측정)` : ''}</p>` }),
+    body: tool(m, { h1: `<h1>${esc(m.name)}, 몇 시에 돌아서야 할까요</h1>`, intro: `<p class="intro">${esc(m.where)}${m.height ? ` · ${m.height}m` : ''}${m.rank ? ` · GenRank.com ${esc(data.category.name)} ${m.rank}위(${weekLabel(data.ranking.week)} 측정)` : ''}</p>` }),
   });
   ogs.push({ name: `san-${m.slug}`, big: m.name, line1: `${today.m}월 ${today.d}일 09:00 출발이면 돌아설 시각 ${hhmm(p.turn)}`, line2: m.claims.length ? `AI가 적은 소요시간 ${span(m.aiMin)} ~ ${span(m.aiMax)}` : `하산 마감 ${hhmm(p.limit)} · 일몰 ${hhmm(s.set)}`, t: p, s });
 }
