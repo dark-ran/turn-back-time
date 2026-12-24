@@ -48,7 +48,13 @@ test('AI 소요시간을 보여 주는 화면은 그 산·질문의 GenRank.com 
 test('AI 답변에 소요시간이 없는 산은 그 사실을 알린다', () => {
   const empty = html.find(([, h]) => h.includes('소요시간이 없습니다'));
   assert.ok(empty, '빈 결과 화면');
-  assert.match(empty[1], /소요시간을 적은 문장을 찾지 못했습니다/);
+  assert.match(empty[1], /소요시간을 알려 준 문장을 찾지 못했습니다/);
+});
+
+test('순위는 첫 화면에 쓰는 20줄까지만 저장하고, 답 바로 아래에 AI 시간으로 낸 출발 마감이 있다', () => {
+  assert.ok(JSON.parse(readFileSync(join(decodeURIComponent(root), 'data/genrank.json'), 'utf8')).ranking.rows.length <= 20);
+  const home = html.find(([f]) => f === '/index.html')[1];
+  assert.match(home, /id="turn"[^]*?<p class="gap">AI 답변에 나온[^]*?class="last" data-min="\d+">\d\d:\d\d<[^]*?<form class="ask"/);
 });
 
 test('API 키가 어디에도 없다', () => {

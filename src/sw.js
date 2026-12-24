@@ -11,11 +11,14 @@ self.addEventListener('fetch', (e) => {
   const ours = u.origin === location.origin && u.pathname.startsWith(BASE);
   if (e.request.method !== 'GET' || !(ours || u.hostname === 'cdn.jsdelivr.net')) return;
   if (u.pathname.endsWith('version.json')) return; // 새 측정 주 확인은 늘 서버에 묻는다
-  // 저장한 것을 먼저 주고 뒤에서 새로 받아 둔다. 저장한 것이 없으면 서버를 기다린다.
+  // 서버 것을 먼저 쓰고(화면과 스크립트가 서로 다른 판으로 섞이지 않게), 3초 안에 안 오거나 전파가 없으면 저장한 것을 준다.
   e.respondWith(caches.open(V).then(async (cache) => {
-    const hit = await cache.match(e.request, { ignoreSearch: ours });
-    const fresh = fetch(e.request).then((res) => { if (res.ok || res.type === 'opaque') cache.put(e.request, res.clone()); return res; });
-    if (hit) { fresh.catch(() => {}); return hit; }
-    return fresh.catch(async () => (e.request.mode === 'navigate' && await cache.match(BASE)) || Response.error());
+    try {
+      const res = await Promise.race([fetch(e.request), new Promise((_, no) => setTimeout(no, 3000))]);
+      if (res.ok || res.type === 'opaque') cache.put(e.request, res.clone());
+      return res;
+    } catch {
+      return (await cache.match(e.request, { ignoreSearch: ours })) || (e.request.mode === 'navigate' && await cache.match(BASE)) || Response.error();
+    }
   }));
 });

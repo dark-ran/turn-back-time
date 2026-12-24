@@ -36,7 +36,12 @@ jobs:
         env:
           GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
         run: npm run refresh
-      - name: 받은 자료 저장
+      - run: npm test
+      - run: npm run build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - name: 받은 자료 저장 (시험과 빌드가 통과한 뒤에만)
         if: github.event_name != 'push'
         run: |
           if ! git diff --quiet -- data/genrank.json; then
@@ -46,11 +51,6 @@ jobs:
             git commit -m "자료 갱신: $(node -p "require('./data/genrank.json').latest_week") 주 측정"
             git push
           fi
-      - run: npm test
-      - run: npm run build
-        env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io
-          BASE_PATH: /${{ github.event.repository.name }}/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

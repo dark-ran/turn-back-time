@@ -50,6 +50,10 @@ test('목록 머리의 산을 들여쓴 줄이 이어받고, 다음 항목에서
 test('구간 일부의 시간은 뺀다', () => {
   assert.deepEqual(parseDurations('전망대에서 정상까지는 약 1km가 남고, 30분 정도 더 걸어야 합니다.'), []);
   assert.deepEqual(parseDurations('후반 약 15분만 바위 구간이 나오고'), []);
+  // 아래 셋은 검토에서 찾은 경계: 문장 끝의 "더", 쉬는 시간, "에서"로 이은 범위
+  assert.deepEqual(one('정상까지는 30분 더'), []);
+  assert.deepEqual(one('정상에서 30분 휴식'), []);
+  assert.deepEqual(one('1시간 30분에서 2시간 걸립니다'), [[90, 120, '']]);
 });
 
 test('"각각"으로 묶어 쓴 줄과 산 이름 없는 일반론은 건너뛴다', () => {

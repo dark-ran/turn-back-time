@@ -49,13 +49,15 @@ async function api(path, params = {}) {
 }
 
 async function main() {
-  const { names, keys } = loadMountains();
+  const { names, keys, list } = loadMountains();
+  const ours = new Set(list.map((m) => m.name)); // 이 서비스가 다루는 산만 남긴다. 순위와 이름 전체를 다시 싣지 않기 위해서다.
   const old = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, 'utf8')) : { answers: [] };
   const reextract = process.argv.includes('--reextract'); // 추출 규칙을 고친 뒤 .cache의 원문으로 다시 뽑기
 
   const runs = (await api('/runs', { weeks: 26 })).runs;
   const weeks = [...new Set(runs.filter((r) => r.status === 'completed' && r.language === 'ko' && r.week_start >= FIRST_WEEK)
     .map((r) => r.week_start))].sort();
+  if (!weeks.length) throw new Error('완료된 측정 주가 0개로 왔습니다. 받아 둔 자료를 그대로 둡니다.');
   const questions = (await api(`/categories/${CATEGORY}/questions`)).questions
     .filter((q) => q.status === 'active' && !q.region_id).map((q) => ({ slug: q.slug, text: q.text }));
   // 지난 주 답변에만 나오는 모델 이름은 /models에 없으므로 먼저 받아 둔 이름을 이어 쓴다
@@ -63,7 +65,7 @@ async function main() {
 
   const answers = reextract ? [] : old.answers.filter((a) => weeks.includes(a.week));
   const have = new Set(answers.map((a) => `${a.q} ${a.week}`));
-  const entities = { ...(old.entities || {}) };
+  const entities = Object.fromEntries(Object.entries(old.entities || {}).filter(([n]) => ours.has(n)));
   let fetched = 0;
   for (const week of weeks) {
     for (const q of questions) {
@@ -73,11 +75,11 @@ async function main() {
       for (const r of res?.responses || []) {
         const text = r.status === 'ok' ? r.response_text || '' : '';
         for (const m of res.models || []) models[m.model_id] ??= m.name;
-        for (const e of r.entities || []) entities[e.name] = e.slug;
+        for (const e of r.entities || []) if (ours.has(e.name)) entities[e.name] = e.slug;
         const body = text.split('\n').filter((l) => !/^\s*\[\d+\]/.test(l));
         answers.push({
           q: q.slug, week, model: r.model_id, ok: !!text,
-          names: (r.entities || []).map((e) => e.name),
+          names: (r.entities || []).map((e) => e.name).filter((n) => ours.has(n)),
           timed: body.some((l) => parseDurations(l).length > 0),
           claims: findClaims(text, names).map((c) => ({ ...c, mountain: keys[c.mountain] })),
           dusk: duskMentions(text),
@@ -85,7 +87,7 @@ async function main() {
       }
     }
   }
-  const ranking = await api(`/categories/${CATEGORY}/rankings`, { limit: 100 });
+  const ranking = await api(`/categories/${CATEGORY}/rankings`, { limit: 20 }); // 첫 화면 목록에 쓰는 만큼만
   const data = {
     source: 'GenRank.com API v2', category: { key: CATEGORY, name: ranking.category.name_ko },
     weeks, latest_week: weeks.at(-1), methodology_version: ranking.methodology_version,

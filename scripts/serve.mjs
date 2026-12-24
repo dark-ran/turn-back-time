@@ -9,7 +9,8 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 
 const dist = new URL('../dist/', import.meta.url);
 
 createServer(async (req, res) => {
-  let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+  let path;
+  try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
   if (path === '/') { res.writeHead(302, { Location: BASE }).end(); return; }
   if (!path.startsWith(BASE) || path.includes('..')) path = `${BASE}404.html`;
   let rel = path.slice(BASE.length);

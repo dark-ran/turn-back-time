@@ -1,7 +1,7 @@
 // 브라우저 회귀 시험. Playwright의 page를 받는 함수 하나입니다(Playwright MCP의 run_code나 page를 넘기는 스크립트로 실행).
 // 배포 주소나 `npm start`로 띄운 주소를 BASE에 적습니다. 돌려주는 글의 마지막 줄이 "실패 0"이어야 합니다.
 async (page) => {
-  const BASE = 'https://dark-ran.github.io/turn-back-time';
+  const BASE = 'https://dark-ran.github.io/turn-back-time'; // 로컬은 http://localhost:4173/turn-back-time
   const fail = [], note = [];
   const check = (ok, what) => { if (!ok) fail.push(what); };
   page.on('pageerror', (e) => fail.push('자바스크립트 오류: ' + e));
@@ -9,7 +9,8 @@ async (page) => {
   const fresh = async (on) => { await cdp.send('Network.setCacheDisabled', { cacheDisabled: on }); await cdp.send('Network.setBypassServiceWorker', { bypass: on }); };
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   await fresh(true);
-  await page.goto(BASE + '/'); await page.evaluate(() => localStorage.clear());
+  await page.goto(BASE + '/');
+  await page.evaluate(async () => { localStorage.clear(); for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); for (const k of await caches.keys()) await caches.delete(k); });
 
   // 1. 폭마다: 가로 넘침, 글자 크기, 누름 높이, 돌아설 시각이 첫 화면 안
   const pages = ['/', '/san/북한산/', '/san/한라산/', '/san/가리왕산/', '/san/', '/found/', '/q/mountain-trails-beginners-ko/', '/nope/'];
@@ -24,12 +25,13 @@ async (page) => {
         for (const e of document.querySelectorAll('body *')) if (vis(e) && [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) font = Math.min(font, parseFloat(getComputedStyle(e).fontSize));
         for (const e of document.querySelectorAll('button, select, input, summary, .top nav a')) if (vis(e)) tap = Math.min(tap, e.getBoundingClientRect().height);
         const t = document.querySelector('#turn');
-        return { over: document.documentElement.scrollWidth > document.documentElement.clientWidth, font, tap, turn: t ? t.getBoundingClientRect().bottom <= innerHeight : true,
+        const wide = [...document.querySelectorAll('.scroll')].filter((e) => vis(e) && e.scrollWidth > e.clientWidth + 1).length;
+        return { wide, over: document.documentElement.scrollWidth > document.documentElement.clientWidth, font, tap, turn: t ? t.getBoundingClientRect().bottom <= innerHeight : true,
           src: document.body.textContent.includes('출처: GenRank.com'), bad: /undefined|NaN/.test(document.body.innerText) };
       });
       const at = `${w}px ${p}`;
       check(r.status() === (p === '/nope/' ? 404 : 200), at + ' 상태 ' + r.status());
-      check(!m.over, at + ' 가로 넘침'); check(m.font >= 12, at + ' 글자 ' + m.font); check(m.tap >= 44, at + ' 누름 높이 ' + m.tap);
+      check(!m.over, at + ' 가로 넘침'); check(w > 480 || !m.wide, at + ' 표가 칸 밖으로 나감 ' + m.wide + '개'); check(m.font >= 12, at + ' 글자 ' + m.font); check(m.tap >= 44, at + ' 누름 높이 ' + m.tap);
       check(m.turn, at + ' 돌아설 시각이 첫 화면 밖'); check(m.src, at + ' 출처 없음'); check(!m.bad, at + ' undefined·NaN');
     }
   }
@@ -83,7 +85,21 @@ async (page) => {
   await page.fill('#find', '없는산이름'); await page.waitForTimeout(150);
   check(await page.isVisible('#nofind'), '산 찾기: 없는 이름 안내가 안 뜸');
 
-  // 9. 전파 없이 다시 열기
+  // 9. 잘못된 주소 값: 버리고 계산한다
+  await page.goto(BASE + '/san/북한산/?d=9999-99-99&s=2500');
+  check(/^\d\d:\d\d$/.test((await page.textContent('#turn')).trim()) && await page.inputValue('#start') === '09:00' && !!(await page.inputValue('#date')), '잘못된 주소 값 처리');
+  await page.click('#copy'); await page.waitForTimeout(150);
+  check(/복사했습니다|돌아설 시각/.test(await page.textContent('#actmsg')), '잘못된 주소 값 뒤 공지 복사');
+
+  // 10. 가까운 산: 위치를 주면 다섯 곳이 가까운 순서로 나온다 (서울 시청 좌표)
+  await page.context().grantPermissions(['geolocation']).catch(() => {});
+  await page.context().setGeolocation({ latitude: 37.5665, longitude: 126.978 });
+  await page.goto(BASE + '/san/');
+  await page.click('#near'); await page.waitForSelector('#nearlist li', { timeout: 12000 }).catch(() => {});
+  const nearNames = await page.$$eval('#nearlist li a', (a) => a.map((x) => x.textContent));
+  check(nearNames.length === 5 && ['인왕산', '북악산', '안산', '남산'].includes(nearNames[0]), '가까운 산: ' + nearNames.join(','));
+
+  // 11. 전파 없이 다시 열기
   await fresh(false);
   await page.goto(BASE + '/san/북한산/'); await page.waitForTimeout(2500);
   await page.reload(); await page.waitForTimeout(800);

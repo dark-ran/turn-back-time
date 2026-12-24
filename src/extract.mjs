@@ -2,10 +2,10 @@
 // 새로 지어내는 값은 없다. 뽑은 값 옆에는 항상 원문 문장(quote)을 같이 둔다.
 
 const ONE = String.raw`(?:\d+(?:\.\d+)?\s*시간(?:\s*\d+\s*분|\s*반)?|\d+\s*분)`;
-const DUR = new RegExp(String.raw`((?:${ONE}|\d+(?:\.\d+)?)\s*[~∼～\-–]\s*)?(${ONE})`, 'g');
+const DUR = new RegExp(String.raw`((?:${ONE}|\d+(?:\.\d+)?)\s*(?:[~∼～\-–]|에서)\s*)?(${ONE})`, 'g');
 // 산행 시간이 아닌 것: 교통편 시간, "30분 전", "10분 간격"
 const TRANSIT = /(도보|버스|차로|차량|자동차|승용차|지하철|역에서|택시|KTX|기차|열차|운전|셔틀|배로|비행기|공항에서|서울에서|시내에서)[^.\d]{0,12}$/;
-const NOT_SPAN = /^\s*(전|후에|뒤에|마다|간격|일찍|먼저|(정도\s*)?더\s|만\s)/; // "30분 더", "15분만"은 구간 일부
+const NOT_SPAN = /^\s*(전|후에|뒤에?(\s|$)|마다|간격|일찍|먼저|(정도\s*)?더(\s|$)|만(\s|$)|(정도\s*)?(휴식|쉬))/; // "30분 더", "15분만"은 구간 일부
 
 const toMin = (s, unitFrom) => {
   const h = /(\d+(?:\.\d+)?)\s*시간/.exec(s), m = /(\d+)\s*분/.exec(s);
@@ -24,7 +24,7 @@ export function parseDurations(line) {
     const before = line.slice(0, m.index), after = line.slice(m.index + m[0].length);
     if (TRANSIT.test(before) || NOT_SPAN.test(after)) continue;
     const max = toMin(m[2], m[2]);
-    const min = m[1] ? toMin(m[1].replace(/[~∼～\-–]\s*$/, ''), m[2]) : max;
+    const min = m[1] ? toMin(m[1].replace(/([~∼～\-–]|에서)\s*$/, ''), m[2]) : max;
     if (!(min >= 20 && max <= 900 && min <= max)) continue;
     // 같은 절 안, 앞쪽 30자에서 왕복·편도·순환을 찾는다
     const clause = before.slice(Math.max(before.lastIndexOf('. ') + 1, before.length - 30));

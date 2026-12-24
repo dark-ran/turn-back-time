@@ -1,7 +1,7 @@
 // 브라우저에서 하는 일: 날짜·출발 시각이 바뀌면 다시 계산하고, 공지 복사·달력 알림·화면 켜 두기·오프라인 저장을 맡는다.
 // 화면의 AI 소요시간은 첫 HTML에 이미 들어 있고(GenRank.com API 응답에서 뽑은 값), 여기서는 그 값을 읽어 시각만 다시 낸다.
 import { sunTimes, hhmm, span } from './sun.mjs';
-import { plan, verdict, MARGIN } from './plan.mjs';
+import { plan, verdict, lastStart, MARGIN } from './plan.mjs';
 
 const $ = (id) => document.getElementById(id);
 const base = document.body.dataset.base;
@@ -29,7 +29,25 @@ if (el) {
   date.value = /^\d{4}-\d\d-\d\d$/.test(q.get('d') || '') ? q.get('d') : todayIso;
   const saved = /^\d\d:?\d\d$/.test(q.get('s') || '') ? q.get('s').replace(/^(\d\d):?(\d\d)$/, '$1:$2') : store.get('start');
   if (saved && /^\d\d:\d\d$/.test(saved)) start.value = saved;
+  if (!start.value) start.value = '09:00'; // 25:00 같은 값은 입력 칸이 비운다
+  const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+  if (!date.value) date.value = todayIso; // 9999-99-99 같은 값도 마찬가지
+  if (!q.get('d') && nowMin() > sunTimes(now.getFullYear(), now.getMonth() + 1, now.getDate(), lat, lon).set - MARGIN) {
+    // 전날 밤에 여는 사람이 많다: 오늘 하산 마감이 지났으면 내일로 시작한다
+    const t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    date.value = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+  }
   let state = null;
+
+  // 산행 당일: 지금 시각과 견줘 남은 시간
+  const remain = () => {
+    if (!state || state.late || date.value !== todayIso) return '';
+    const n = nowMin(), { p, s } = state;
+    if (n < p.turn) return `지금 ${hhmm(n)}. 돌아설 시각까지 ${span(p.turn - n)} 남았습니다.`;
+    if (n < p.limit) return `지금 ${hhmm(n)}. 돌아설 시각 ${hhmm(p.turn)}이 지났습니다. 정상 전이어도 지금 내려가세요. 하산 마감까지 ${span(p.limit - n)}.`;
+    return `지금 ${hhmm(n)}. 하산 마감 ${hhmm(p.limit)}이 지났습니다. 일몰은 ${hhmm(s.set)}입니다.`;
+  };
+  const showNow = () => { const t = remain(), box = $('now'); if (box) { box.textContent = t; box.hidden = !t; } }; // 저장된 옛 화면에는 이 줄이 없을 수 있다
 
   const calc = () => {
     if (!date.value || !start.value) return null;
@@ -56,7 +74,8 @@ if (el) {
       const v = verdict(st, s.set, +li.dataset.max, li.dataset.trip);
       li.className = v.level; li.querySelector('b').textContent = v.last; li.querySelector('.note').textContent = v.note;
     }
-    for (const cell of document.querySelectorAll('.last')) cell.textContent = hhmm(Math.max(0, s.set - MARGIN - +cell.dataset.min));
+    for (const cell of document.querySelectorAll('.last')) cell.textContent = lastStart(s.set, +cell.dataset.min);
+    showNow();
     store.set('start', start.value);
     if (!$('last')) store.set('last', JSON.stringify({ name, href: location.pathname })); // 첫 화면의 기본 산은 고른 것이 아니므로 기억하지 않는다
     history.replaceState(null, '', `?d=${date.value}&s=${start.value.replace(':', '')}`);
@@ -66,6 +85,7 @@ if (el) {
   $('ask').addEventListener('submit', (e) => e.preventDefault());
   $('mt').addEventListener('change', (e) => { location.href = `${e.target.value}?d=${date.value}&s=${start.value.replace(':', '')}`; });
   update();
+  setInterval(showNow, 30000);
 
   const notice = () => {
     const { m, d, st, p, s } = state;
@@ -75,7 +95,7 @@ if (el) {
   const shareUrl = () => `${el.dataset.share}?d=${date.value}&s=${start.value.replace(':', '')}`;
 
   $('copy').addEventListener('click', async () => {
-    if (state.late) { msg.textContent = '출발 시각이 하산 마감보다 늦어 공지를 만들 수 없습니다.'; return; }
+    if (!state || state.late) { msg.textContent = '출발 시각이 하산 마감보다 늦어 공지를 만들 수 없습니다.'; return; }
     const text = `${notice()}\n${shareUrl()}`;
     try {
       await navigator.clipboard.writeText(text);
@@ -88,7 +108,7 @@ if (el) {
   });
 
   $('ics').addEventListener('click', () => {
-    if (state.late) { msg.textContent = '출발 시각이 하산 마감보다 늦어 알림을 만들 수 없습니다.'; return; }
+    if (!state || state.late) { msg.textContent = '출발 시각이 하산 마감보다 늦어 알림을 만들 수 없습니다.'; return; }
     const { y, m, d, p, s } = state;
     const at = (min) => `${y}${pad(m)}${pad(d)}T${pad(Math.floor(min / 60))}${pad(min % 60)}00`;
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//turn-back-time//KO', 'BEGIN:VEVENT',
@@ -111,22 +131,14 @@ if (el) {
   let lock = null, timer = null, buzzed = false;
   const wake = $('wake');
   const tick = () => {
-    const n = new Date(), nowMin = n.getHours() * 60 + n.getMinutes();
-    if (date.value !== `${n.getFullYear()}-${pad(n.getMonth() + 1)}-${pad(n.getDate())}`) {
-      msg.textContent = '화면을 켜 두었습니다. 남은 시간은 산행 당일에 셉니다.';
-    } else if (nowMin < state.p.turn) {
-      msg.textContent = `돌아설 시각까지 ${span(state.p.turn - nowMin)} 남았습니다.`;
-    } else {
-      msg.textContent = nowMin < state.p.limit
-        ? `돌아설 시각 ${hhmm(state.p.turn)}이 지났습니다. 정상 전이어도 지금 내려가세요. 하산 마감까지 ${span(state.p.limit - nowMin)}.`
-        : `하산 마감 ${hhmm(state.p.limit)}이 지났습니다. 일몰은 ${hhmm(state.s.set)}입니다.`;
-      if (!buzzed && navigator.vibrate) navigator.vibrate([400, 200, 400, 200, 400]);
-      buzzed = true;
-    }
+    showNow();
+    msg.textContent = remain() ? '화면을 켜 두었습니다. 돌아설 시각이 되면 진동으로 알립니다.' : '화면을 켜 두었습니다. 남은 시간은 산행 당일에 셉니다.';
+    if (remain() && nowMin() >= state.p.turn && !buzzed) { navigator.vibrate?.([400, 200, 400, 200, 400]); buzzed = true; }
   };
   const release = () => { lock?.release().catch(() => {}); lock = null; clearInterval(timer); wake.setAttribute('aria-pressed', 'false'); wake.textContent = '산행 중 화면 켜 두기'; };
   wake.addEventListener('click', async () => {
     if (lock) { release(); msg.textContent = '화면 켜 두기를 껐습니다.'; return; }
+    if (!state || state.late) { msg.textContent = '출발 시각이 하산 마감보다 늦어 셀 시간이 없습니다.'; return; }
     if (!('wakeLock' in navigator)) { msg.textContent = '이 브라우저는 화면 켜 두기를 지원하지 않습니다. 달력 알림을 받아 두세요.'; return; }
     try {
       lock = await navigator.wakeLock.request('screen');
@@ -148,7 +160,7 @@ if (last) {
   try {
     const l = JSON.parse(store.get('last') || 'null');
     if (l && l.href.startsWith(base) && l.name !== el?.dataset.name) {
-      last.innerHTML = '지난번에 본 산은 <a></a>입니다.';
+      last.innerHTML = '이 기기에서 마지막으로 본 산은 <a></a>입니다.';
       last.firstElementChild.textContent = l.name; last.firstElementChild.href = l.href;
       last.hidden = false;
     }
@@ -166,6 +178,31 @@ if (find) {
       shown += !li.hidden;
     }
     $('nofind').hidden = shown > 0;
+  });
+}
+
+// ---------- 산 목록: 내 위치에서 가까운 산 (좌표는 기기 밖으로 나가지 않는다) ----------
+const near = $('near');
+if (near) {
+  near.addEventListener('click', () => {
+    const out = $('nearmsg'), list = $('nearlist');
+    if (!navigator.geolocation) { out.textContent = '이 브라우저는 위치를 알려 주지 않습니다. 이름으로 찾아 주세요.'; return; }
+    out.textContent = '위치를 확인하고 있습니다.';
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      const km = (a) => { // 평면 근사: 한반도 안에서 순서를 정하기에는 충분하다
+        const [lat, lon] = a.dataset.ll.split(',').map(Number);
+        return Math.hypot((lat - coords.latitude) * 111, (lon - coords.longitude) * 111 * Math.cos(coords.latitude * Math.PI / 180));
+      };
+      const five = [...document.querySelectorAll('[data-find] a')].map((a) => [km(a), a]).sort((x, y) => x[0] - y[0]).slice(0, 5);
+      list.replaceChildren(...five.map(([d, a]) => {
+        const li = document.createElement('li'), link = a.cloneNode(true), dist = document.createElement('span');
+        dist.textContent = `${d < 10 ? d.toFixed(1) : Math.round(d)}km`;
+        li.append(link, ' ', dist);
+        return li;
+      }));
+      list.hidden = false;
+      out.textContent = '가까운 순서로 다섯 곳입니다. 직선거리입니다.';
+    }, () => { out.textContent = '위치를 받지 못했습니다. 권한을 허용하거나 이름으로 찾아 주세요.'; }, { maximumAge: 600000, timeout: 10000 });
   });
 }
 
