@@ -13,10 +13,11 @@
   "2026-11-29",
   "2026-12-06",
   "2026-12-13",
-  "2026-12-20"
+  "2026-12-20",
+  "2026-12-27"
  ],
- "latest_week": "2026-12-20",
- "methodology_version": "7.2",
+ "latest_week": "2026-12-27",
+ "methodology_version": "7.3",
  "questions": [
   {
    "slug": "mountains-hiking-ko",
@@ -116,7 +117,7 @@
   "천관산": "천관산"
  },
  "ranking": {
-  "week": "2026-12-20",
+  "week": "2026-12-27",
   "rows": [
    {
     "name": "설악산",
@@ -129,13 +130,13 @@
     "rank": 2
    },
    {
-    "name": "덕유산",
-    "slug": "덕유산",
+    "name": "북한산",
+    "slug": "북한산",
     "rank": 3
    },
    {
-    "name": "북한산",
-    "slug": "북한산",
+    "name": "덕유산",
+    "slug": "덕유산",
     "rank": 4
    },
    {
@@ -164,18 +165,18 @@
     "rank": 9
    },
    {
-    "name": "오대산",
-    "slug": "오대산",
-    "rank": 10
-   },
-   {
     "name": "소백산",
     "slug": "소백산",
-    "rank": 11
+    "rank": 10
    },
    {
     "name": "주왕산",
     "slug": "주왕산",
+    "rank": 11
+   },
+   {
+    "name": "오대산",
+    "slug": "오대산",
     "rank": 12
    },
    {
@@ -189,23 +190,23 @@
     "rank": 14
    },
    {
-    "name": "용마산",
-    "slug": "용마산",
+    "name": "청계산",
+    "slug": "청계산",
     "rank": 15
    },
    {
-    "name": "청계산",
-    "slug": "청계산",
+    "name": "용마산",
+    "slug": "용마산",
     "rank": 16
-   },
-   {
-    "name": "공룡능선",
-    "slug": "공룡능선",
-    "rank": 17
    },
    {
     "name": "남산",
     "slug": "남산",
+    "rank": 17
+   },
+   {
+    "name": "공룡능선",
+    "slug": "공룡능선",
     "rank": 18
    },
    {
@@ -214,8 +215,8 @@
     "rank": 19
    },
    {
-    "name": "함백산",
-    "slug": "함백산",
+    "name": "도봉산",
+    "slug": "도봉산",
     "rank": 20
    }
   ]
@@ -8170,6 +8171,736 @@
   {
    "q": "hiking-destinations-breathtaking-ko",
    "week": "2026-12-20",
+   "model": "serpapi/naver-ai-overview",
+   "ok": true,
+   "names": [],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": true,
+   "names": [
+    "북한산",
+    "계룡산",
+    "아차산",
+    "청계산",
+    "소백산",
+    "설악산",
+    "지리산",
+    "한라산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "google/gemini-3.5-flash-lite",
+   "ok": true,
+   "names": [
+    "설악산",
+    "지리산",
+    "북한산",
+    "한라산",
+    "소백산",
+    "인왕산",
+    "아차산",
+    "무등산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "openai/gpt-6-luna",
+   "ok": true,
+   "names": [
+    "북한산",
+    "설악산",
+    "한라산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/google-ai-overview",
+   "ok": true,
+   "names": [
+    "설악산",
+    "북한산",
+    "지리산",
+    "한라산",
+    "인왕산",
+    "아차산",
+    "남산",
+    "축령산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "설악산",
+     "min": 240,
+     "max": 240,
+     "trip": "왕복",
+     "quote": "울산바위 코스(왕복 약 4시간, 중상) 등 대표 코스가 뚜렷합니다."
+    },
+    {
+     "mountain": "북한산",
+     "min": 180,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "백운대 코스 기준 왕복 약 3시간 내외(중상)로 잡히며, 초보자용 둘레길·인근 산과 연계하기도 쉽습니다."
+    },
+    {
+     "mountain": "지리산",
+     "min": 480,
+     "max": 480,
+     "trip": "왕복",
+     "quote": "중산리~천왕봉 코스는 왕복 약 8시간 수준(상)으로 체력 안배가 중요합니다."
+    },
+    {
+     "mountain": "한라산",
+     "min": 540,
+     "max": 540,
+     "trip": "왕복",
+     "quote": "성판악 코스는 왕복 약 9시간 내외(상)로 하루를 온전히 써야 합니다."
+    },
+    {
+     "mountain": "설악산",
+     "min": 240,
+     "max": 240,
+     "trip": "왕복",
+     "quote": "설악산 | 1,708m | 울산바위 코스 왕복 약 4시간 | 중상 | 압도적인 암릉·경관 위주 산행"
+    },
+    {
+     "mountain": "북한산",
+     "min": 180,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "북한산 | 836m | 백운대 코스 왕복 약 3시간 | 중상 | 수도권 당일치기·코스 선택폭"
+    },
+    {
+     "mountain": "지리산",
+     "min": 480,
+     "max": 480,
+     "trip": "왕복",
+     "quote": "지리산 | 1,915m | 중산리~천왕봉 왕복 약 8시간 | 상 | 긴 능선·계절별 산행"
+    },
+    {
+     "mountain": "한라산",
+     "min": 540,
+     "max": 540,
+     "trip": "왕복",
+     "quote": "한라산 | 1,947m | 성판악 코스 왕복 약 9시간 | 상 | 여행 연계 고산 등반"
+    }
+   ],
+   "dusk": [
+    {
+     "type": "sunset",
+     "quote": "참고: 겨울철(12월 말 기준)에는 결빙과 체온 저하가 크므로 아이젠·스패치, 방한·방수 레이어, 입산 통제 및 일몰 시간을 먼저 확인하는 편이 안전합니다."
+    }
+   ]
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-mode",
+   "ok": true,
+   "names": [
+    "남산",
+    "아차산",
+    "인왕산",
+    "북한산",
+    "관악산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "북한산",
+     "min": 180,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "백운대탐방지원센터에서 출발하는 왕복 코스는 약 3.8km, 3시간으로 안내되며, 정상 부근에는 경사가 급한 바위 구간이 있습니다."
+    },
+    {
+     "mountain": "관악산",
+     "min": 320,
+     "max": 320,
+     "trip": "왕복",
+     "quote": "관악산은 어의곡탐방지원센터에서 비로봉까지 왕복 약 10.2km, 5시간 20분으로 안내돼요."
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "mountains-hiking-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-overview",
+   "ok": true,
+   "names": [
+    "아차산",
+    "인왕산",
+    "광교산",
+    "북한산",
+    "관악산",
+    "도봉산",
+    "한라산",
+    "설악산",
+    "지리산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": true,
+   "names": [
+    "아차산",
+    "용마산",
+    "인왕산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "아차산",
+     "min": 90,
+     "max": 90,
+     "trip": "왕복",
+     "quote": "추천 코스는 아차산 생태공원에서 시작해 해맞이광장을 거쳐 정상까지 올라가는 코스로, 왕복 약 1시간 30분 정도가 걸립니다."
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "google/gemini-3.5-flash-lite",
+   "ok": true,
+   "names": [
+    "인왕산",
+    "아차산",
+    "용마산",
+    "청계산",
+    "관악산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "인왕산",
+     "min": 90,
+     "max": 120,
+     "trip": "왕복",
+     "quote": "소요 시간: 왕복 약 1시간 30분 ~ 2시간"
+    },
+    {
+     "mountain": "아차산",
+     "min": 120,
+     "max": 150,
+     "trip": "",
+     "quote": "소요 시간: 약 2시간 ~ 2시간 반"
+    },
+    {
+     "mountain": "청계산",
+     "min": 150,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "소요 시간: 왕복 약 2시간 30분 ~ 3시간"
+    },
+    {
+     "mountain": "관악산",
+     "min": 180,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "소요 시간: 왕복 약 3시간"
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "openai/gpt-6-luna",
+   "ok": true,
+   "names": [
+    "아차산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "아차산",
+     "min": 60,
+     "max": 120,
+     "trip": "왕복",
+     "quote": "처음엔 천천히 걷고 쉬는 시간까지 왕복 1~2시간 정도 잡으면 좋아요."
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/google-ai-overview",
+   "ok": true,
+   "names": [
+    "인왕산",
+    "북한산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "인왕산",
+     "min": 90,
+     "max": 120,
+     "trip": "왕복",
+     "quote": "인왕산: 성벽길과 도심 뷰가 매력적이고 왕복 1시간 30분~2시간 내외로 짧게 끝내기 좋습니다."
+    }
+   ],
+   "dusk": [
+    {
+     "type": "sunset",
+     "quote": "겨울철(12월 말 기준)에는 그늘진 계단이나 바위에 빙판이 생기기 쉬우니 아이젠, 방풍·보온 레이어드, 일몰 전 하산을 꼭 챙기세요."
+    }
+   ]
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-mode",
+   "ok": true,
+   "names": [
+    "아차산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": [
+    {
+     "type": "sunset",
+     "quote": "출발 전에는 날씨와 일몰 시간을 확인하고, 한라산처럼 입산 통제 시간이 있는 곳은 방문 당일 안내를 확인하는 편이 좋아요."
+    },
+    {
+     "type": "gate",
+     "quote": "출발 전에는 날씨와 일몰 시간을 확인하고, 한라산처럼 입산 통제 시간이 있는 곳은 방문 당일 안내를 확인하는 편이 좋아요."
+    }
+   ]
+  },
+  {
+   "q": "mountain-trails-beginners-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-overview",
+   "ok": true,
+   "names": [
+    "아차산",
+    "인왕산",
+    "청계산",
+    "북한산",
+    "관악산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "인왕산",
+     "min": 60,
+     "max": 60,
+     "trip": "왕복",
+     "quote": "인왕산은 도심 접근성이 뛰어나고 왕복 1시간 내외로 짧게 다녀오기 좋습니다.[3] [8]"
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": true,
+   "names": [
+    "설악산",
+    "내장산",
+    "주왕산",
+    "지리산",
+    "오대산",
+    "덕유산",
+    "팔공산",
+    "북한산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": [
+    {
+     "type": "gate",
+     "quote": "입산 가능 시간이 계절마다 정해져 있으니 미리 확인하세요."
+    },
+    {
+     "type": "sunset",
+     "quote": "산 아래에서 해가 일찍 지므로 일몰 시간에 맞춰 하산 계획을 세우세요."
+    },
+    {
+     "type": "descent",
+     "quote": "산 아래에서 해가 일찍 지므로 일몰 시간에 맞춰 하산 계획을 세우세요."
+    }
+   ]
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "google/gemini-3.5-flash-lite",
+   "ok": true,
+   "names": [
+    "설악산",
+    "오대산",
+    "내장산",
+    "지리산",
+    "북한산",
+    "치악산",
+    "한라산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "openai/gpt-6-luna",
+   "ok": true,
+   "names": [
+    "내장산",
+    "주왕산",
+    "설악산",
+    "북한산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "serpapi/google-ai-overview",
+   "ok": true,
+   "names": [
+    "내장산",
+    "설악산",
+    "오대산",
+    "주왕산",
+    "북한산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-mode",
+   "ok": true,
+   "names": [
+    "설악산",
+    "내장산",
+    "북한산",
+    "관악산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-overview",
+   "ok": true,
+   "names": [
+    "내장산",
+    "주왕산",
+    "설악산",
+    "오대산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": true,
+   "names": [
+    "덕유산",
+    "태백산",
+    "설악산",
+    "소백산",
+    "계방산",
+    "함백산",
+    "지리산",
+    "계룡산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "오대산",
+     "min": 240,
+     "max": 360,
+     "trip": "왕복",
+     "quote": "왕복 4~6시간 정도 걸립니다."
+    },
+    {
+     "mountain": "계방산",
+     "min": 240,
+     "max": 360,
+     "trip": "왕복",
+     "quote": "왕복 4~6시간 정도 걸립니다."
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "google/gemini-3.5-flash-lite",
+   "ok": true,
+   "names": [
+    "덕유산",
+    "태백산",
+    "태기산",
+    "소백산",
+    "계방산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "덕유산",
+     "min": 20,
+     "max": 20,
+     "trip": "",
+     "quote": "곤도라를 타고 해발 1,530m의 설천봉까지 단 20분 만에 오를 수 있어 등산 초보나 체력이 약한 분들도 부담 없이 찾을 수 있습니다."
+    },
+    {
+     "mountain": "덕유산",
+     "min": 60,
+     "max": 60,
+     "trip": "왕복",
+     "quote": "코스: 설천봉 곤도라 하차 후 향적봉 정상까지 도보로 약 20분 소요 (왕복 총 1시간 내외)"
+    },
+    {
+     "mountain": "태백산",
+     "min": 180,
+     "max": 240,
+     "trip": "왕복",
+     "quote": "코스: 유일사 코스 (유일사 입구 ~ 천제단, 왕복 약 3~4시간 소요)"
+    },
+    {
+     "mountain": "소백산",
+     "min": 240,
+     "max": 300,
+     "trip": "왕복",
+     "quote": "코스: 천동 코스 또는 어의곡 코스 (왕복 약 4~5시간 소요)"
+    },
+    {
+     "mountain": "계방산",
+     "min": 240,
+     "max": 300,
+     "trip": "",
+     "quote": "코스: 운두령 ~ 정상 ~ 노동계곡 (약 4~5시간 소요)"
+    }
+   ],
+   "dusk": [
+    {
+     "type": "sunset",
+     "quote": "일몰 시간 고려: 겨울철 산은 해가 일찍 지므로(오후 4~5시 이후 급격히 어두워짐) 아침 일찍 출발해 늦어도 오후 2~3시에는 하산을 시작하는 일정으로 계획하는 것이 안전합니다."
+    }
+   ]
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "openai/gpt-6-luna",
+   "ok": true,
+   "names": [
+    "태백산",
+    "선자령"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "태백산",
+     "min": 240,
+     "max": 240,
+     "trip": "",
+     "quote": "주목과 눈 덮인 능선이 매력이고, 국립공원 안내 기준 약 8.4km·4시간 코스라 겨울엔 여유 있게 잡는 게 좋아요."
+    },
+    {
+     "mountain": "태백산",
+     "min": 240,
+     "max": 240,
+     "trip": "",
+     "quote": "주목과 눈 덮인 능선이 매력이고, 국립공원 안내 기준 약 8.4km·4시간 코스라 겨울엔 여유 있게 잡는 게 좋아요."
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "serpapi/google-ai-overview",
+   "ok": true,
+   "names": [
+    "덕유산",
+    "태백산",
+    "소백산",
+    "계방산",
+    "선자령",
+    "태기산",
+    "무등산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-mode",
+   "ok": true,
+   "names": [
+    "덕유산",
+    "선자령",
+    "태백산",
+    "계방산"
+   ],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "덕유산",
+     "min": 40,
+     "max": 60,
+     "trip": "왕복",
+     "quote": "곤돌라로 설천봉까지 오른 뒤 향적봉까지는 왕복 약 1.2km, 40분 ~ 1시간 걸려요."
+    },
+    {
+     "mountain": "선자령",
+     "min": 240,
+     "max": 300,
+     "trip": "왕복",
+     "quote": "대관령마을휴게소에서 출발하는 순환 코스는 약 11km, 4 ~ 5시간 걸려요."
+    },
+    {
+     "mountain": "태백산",
+     "min": 240,
+     "max": 360,
+     "trip": "왕복",
+     "quote": "유일사에서 천제단까지는 편도 약 3.4km, 왕복 약 4 ~ 6시간 걸려요."
+    },
+    {
+     "mountain": "계방산",
+     "min": 240,
+     "max": 270,
+     "trip": "",
+     "quote": "운두령에서 출발하는 원점회귀 코스는 약 8.2 ~ 8.9km, 4 ~ 4시간 30분 걸려요."
+    }
+   ],
+   "dusk": [
+    {
+     "type": "descent",
+     "quote": "주목 군락지와 눈꽃 터널이 볼거리지만, 눈을 파헤치며 걸어야 하는 구간도 있어 하산 시간을 넉넉히 잡는 편이 좋습니다."
+    }
+   ]
+  },
+  {
+   "q": "travel-mountains-best-general-2",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-overview",
+   "ok": true,
+   "names": [
+    "덕유산",
+    "태백산",
+    "한라산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
+   "model": "anthropic/claude-haiku-5.5",
+   "ok": true,
+   "names": [],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
+   "model": "google/gemini-3.5-flash-lite",
+   "ok": true,
+   "names": [],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
+   "model": "openai/gpt-6-luna",
+   "ok": true,
+   "names": [
+    "설악산"
+   ],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/google-ai-overview",
+   "ok": true,
+   "names": [],
+   "timed": true,
+   "claims": [
+    {
+     "mountain": "지리산",
+     "min": 180,
+     "max": 180,
+     "trip": "왕복",
+     "quote": "지리산 노고단 | 경남·전남·전북 | 천왕봉·반야봉 주능선, 섬진강·서북능선 파노라마 | 왕복 약 6km / 약 3시간 | 성삼재(해발 1,100m) 접근으로 높이에 비해 수월"
+    },
+    {
+     "mountain": "설악산",
+     "min": 120,
+     "max": 120,
+     "trip": "왕복",
+     "quote": "신선대·성인대 | 강원 고성 | 울산바위와 동해바다 조망 | 약 4km 순환 / 약 2시간 | 짧은 시간 대비 조망 효율이 높은 가성비 코스"
+    }
+   ],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
+   "model": "serpapi/naver-ai-mode",
+   "ok": true,
+   "names": [],
+   "timed": false,
+   "claims": [],
+   "dusk": []
+  },
+  {
+   "q": "hiking-destinations-breathtaking-ko",
+   "week": "2026-12-27",
    "model": "serpapi/naver-ai-overview",
    "ok": true,
    "names": [],
